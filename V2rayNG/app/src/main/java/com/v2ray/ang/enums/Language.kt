@@ -3,10 +3,14 @@ package com.v2ray.ang.enums
 import androidx.core.os.LocaleListCompat
 import java.util.Locale
 
-enum class Language(val code: String, val languageTag: String) {
-    AUTO("auto", ""),
-    ENGLISH("en", "en"),
-    CHINA("zh-rCN", "zh-CN");
+enum class Language(
+    val code: String,
+    val languageTag: String,
+    val nativeName: String,
+) {
+    AUTO("auto", "", "auto"),
+    ENGLISH("en", "en", "English"),
+    CHINA("zh-rCN", "zh-CN", "中文简体");
 
     val locale: Locale?
         get() = languageTag.takeIf { it.isNotEmpty() }?.let(Locale::forLanguageTag)
@@ -19,6 +23,12 @@ enum class Language(val code: String, val languageTag: String) {
         }
 
     companion object {
+        val languageEntries: List<String>
+            get() = entries.map { it.nativeName }
+
+        val languageValues: List<String>
+            get() = entries.map { it.code }
+
         fun fromCode(code: String): Language {
             return entries.find { it.code == code } ?: AUTO
         }
@@ -26,13 +36,22 @@ enum class Language(val code: String, val languageTag: String) {
         fun fromLanguageTag(languageTag: String?): Language {
             if (languageTag.isNullOrBlank()) return AUTO
 
-            val locale = Locale.forLanguageTag(languageTag)
-            return when (locale.language) {
-                "en" -> ENGLISH
-                "zh" -> CHINA
+            entries.find {
+                it.languageTag.equals(languageTag, ignoreCase = true) ||
+                    it.code.equals(languageTag, ignoreCase = true)
+            }?.let { return it }
 
-                else -> AUTO
+            val locale = Locale.forLanguageTag(languageTag)
+            if (locale.language == "zh") {
+                return CHINA
             }
+
+            return entries.find { lang ->
+                val l = lang.locale ?: return@find false
+                l.language == locale.language && (l.country.isEmpty() || l.country == locale.country)
+            } ?: entries.find { lang ->
+                lang.locale?.language == locale.language
+            } ?: AUTO
         }
     }
 }
