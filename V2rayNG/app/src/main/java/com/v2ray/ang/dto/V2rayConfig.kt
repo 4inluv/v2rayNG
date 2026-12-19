@@ -101,6 +101,13 @@ data class V2rayConfig(
             var reserved: List<Int>? = null,
             var mtu: Int? = null,
             var remoteDNS: List<String>? = null,
+            /*lantls*/
+            var serverName: String? = null,
+            var deploymentId: String? = null,
+            var deviceId: Int? = null,
+            var devicePrivateKey: String? = null,
+            var masterSecret: String? = null,
+            var fingerprint: String? = null,
         ) {
             data class WireGuardBean(
                 var publicKey: String = "",

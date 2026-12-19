@@ -45,6 +45,10 @@ class ServerUiState(
     portHoppingInterval: String = "",
     bandwidthDown: String = "",
     bandwidthUp: String = "",
+    lantlsDeploymentId: String = "",
+    lantlsDeviceId: String = "1",
+    lantlsDevicePrivateKey: String = "",
+    lantlsMasterSecret: String = "",
     network: String = NetworkType.TCP.type,
     headerType: String = "none",
     mode: String = "",
@@ -101,6 +105,10 @@ class ServerUiState(
     var portHoppingInterval by mutableStateOf(portHoppingInterval)
     var bandwidthDown by mutableStateOf(bandwidthDown)
     var bandwidthUp by mutableStateOf(bandwidthUp)
+    var lantlsDeploymentId by mutableStateOf(lantlsDeploymentId)
+    var lantlsDeviceId by mutableStateOf(lantlsDeviceId)
+    var lantlsDevicePrivateKey by mutableStateOf(lantlsDevicePrivateKey)
+    var lantlsMasterSecret by mutableStateOf(lantlsMasterSecret)
     var network by mutableStateOf(network)
     var headerType by mutableStateOf(headerType)
     var mode by mutableStateOf(mode)
@@ -146,6 +154,7 @@ class ServerUiState(
         val isWireguard = configType == EConfigType.WIREGUARD
         val isMasque = configType == EConfigType.MASQUE
         val isHysteria2 = configType == EConfigType.HYSTERIA2
+        val isLantls = configType == EConfigType.LANTLS
         val isXdrive = network == NetworkType.XDRIVE.type
 
         return initialConfig.copy(
@@ -180,6 +189,10 @@ class ServerUiState(
             portHoppingInterval = if (isHysteria2) portHoppingInterval else null,
             bandwidthDown = if (isHysteria2) bandwidthDown else null,
             bandwidthUp = if (isHysteria2) bandwidthUp else null,
+            lantlsDeploymentId = if (isLantls) lantlsDeploymentId.nullIfBlank() else null,
+            lantlsDeviceId = if (isLantls) lantlsDeviceId.toIntOrNull() else null,
+            lantlsDevicePrivateKey = if (isLantls) lantlsDevicePrivateKey.nullIfBlank() else null,
+            lantlsMasterSecret = if (isLantls) lantlsMasterSecret.nullIfBlank() else null,
             network = network,
             headerType = headerType,
             mode = mode.nullIfBlank(),
@@ -245,6 +258,10 @@ class ServerUiState(
                 portHoppingInterval = initialConfig.portHoppingInterval ?: "",
                 bandwidthDown = initialConfig.bandwidthDown ?: "",
                 bandwidthUp = initialConfig.bandwidthUp ?: "",
+                lantlsDeploymentId = initialConfig.lantlsDeploymentId ?: "",
+                lantlsDeviceId = initialConfig.lantlsDeviceId?.toString() ?: "1",
+                lantlsDevicePrivateKey = initialConfig.lantlsDevicePrivateKey ?: "",
+                lantlsMasterSecret = initialConfig.lantlsMasterSecret ?: "",
                 network = initialConfig.network ?: NetworkType.TCP.type,
                 headerType = initialConfig.headerType ?: "none",
                 mode = initialConfig.mode ?: "",
