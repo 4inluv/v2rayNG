@@ -115,6 +115,12 @@ class SubscriptionIndexTest {
     }
 
     @Test
+    fun nonLantlsLinksAreRejected() {
+        // LanTLS-only client: only lantls:// imports are accepted.
+        assertEquals(0 to 0, importRaw(VLESS_LINK, ""))
+    }
+
+    @Test
     fun subscriptionUpdateStillReplacesItsProfiles() {
         storeGroup("SUB_SERVERS_a", "a")
 
@@ -130,7 +136,7 @@ class SubscriptionIndexTest {
         mainValues[key] = """["p1","p2"]"""
         mainValues["SELECTED_SERVER"] = "p2"
         listOf("p1", "p2").forEach { guid ->
-            val profile = ProfileItem.create(EConfigType.VLESS).apply {
+            val profile = ProfileItem.create(EConfigType.LANTLS).apply {
                 this.subscriptionId = subscriptionId
                 remarks = guid
             }
@@ -138,15 +144,22 @@ class SubscriptionIndexTest {
         }
     }
 
-    private fun importLink(subscriptionId: String): Pair<Int, Int> =
+    private fun importLink(subscriptionId: String): Pair<Int, Int> = importRaw(LINK, subscriptionId)
+
+    private fun importRaw(link: String, subscriptionId: String): Pair<Int, Int> =
         mockStatic(Log::class.java).use {
             mockStatic(TextUtils::class.java).use {
-                AngConfigManager.importBatchConfig(LINK, subscriptionId, append = false)
+                AngConfigManager.importBatchConfig(link, subscriptionId, append = false)
             }
         }
 
     companion object {
+        // LanTLS-only client: the import fixture is a lantls:// link carrying a
+        // throwaway, never-deployed device key and master secret.
         private const val LINK =
+            "lantls://MC4CAQAwBQYDK2VwBCIEILU97TXcWb5GB1sovuvoJot66rEG%2BzosUajjJJkDdyEN@lantls.example.com:443?deployment=test&device=1&secret=dGVzdC1tYXN0ZXItc2VjcmV0LWZvci11bml0LXRlc3Rz&sni=lantls.example.com&fp=chrome#Imported"
+
+        private const val VLESS_LINK =
             "vless://12345678-1234-1234-1234-1234567890ab@vless.example.com:443?type=tcp&encryption=none#Imported"
 
         // The inline mock maker cannot stub MMKV's native lock, unlock and removeValuesForKeys.
