@@ -41,20 +41,11 @@ object AngConfigManager {
     )
 
     // Parser mapping for different config types (lazy initialized)
+    // LanTLS-only client: the only importable scheme is lantls://.
+    // All other protocol parsers are intentionally not registered.
     private val configFmtParsers: Map<String, (String) -> ProfileItem?> by lazy {
         mapOf(
-            EConfigType.VMESS.protocolScheme to VmessFmt::parse,
-            EConfigType.SHADOWSOCKS.protocolScheme to ShadowsocksFmt::parse,
-            EConfigType.SOCKS.protocolScheme to SocksFmt::parse,
-            AppConfig.SOCKS4 to SocksFmt::parse,
-            AppConfig.SOCKS5 to SocksFmt::parse,
-            EConfigType.TROJAN.protocolScheme to TrojanFmt::parse,
-            EConfigType.VLESS.protocolScheme to VlessFmt::parse,
-            EConfigType.WIREGUARD.protocolScheme to WireguardFmt::parse,
-            EConfigType.HYSTERIA2.protocolScheme to Hysteria2Fmt::parse,
-            EConfigType.MASQUE.protocolScheme to MasqueFmt::parse,
             EConfigType.LANTLS.protocolScheme to LantlsFmt::parse,
-            AppConfig.HY2 to Hysteria2Fmt::parse,
         )
     }
 
@@ -332,90 +323,10 @@ object AngConfigManager {
      * @return The number of configurations parsed.
      */
     private fun parseCustomConfigServer(server: String?, subid: String, append: Boolean): Int {
-        if (server == null) {
-            return 0
-        }
-        if (server.contains("inbounds")
-            && server.contains("outbounds")
-            && server.contains("routing")
-        ) {
-            try {
-                val serverList: Array<Any> =
-                    JsonUtil.fromJson(server, Array<Any>::class.java) ?: arrayOf()
-
-                if (serverList.isNotEmpty()) {
-                    val configs = serverList.reversed().map { srv ->
-                        val config = CustomFmt.parse(JsonUtil.toJson(srv))
-                        config.subscriptionId = subid
-                        config.description = generateDescription(config)
-                        ParsedProfile(
-                            profile = config,
-                            rawConfig = JsonUtil.toJsonPretty(srv) ?: "",
-                        )
-                    }
-                    commitProfiles(configs, subid, append)
-                    return configs.size
-                }
-            } catch (e: ProfileStorageException) {
-                throw e
-            } catch (e: Exception) {
-                LogUtil.e(AppConfig.TAG, "Failed to parse custom config server JSON array", e)
-            }
-
-            try {
-                // For compatibility
-                val config = CustomFmt.parse(server)
-                config.subscriptionId = subid
-                config.description = generateDescription(config)
-                commitProfiles(
-                    configs = listOf(ParsedProfile(config, server)),
-                    subid = subid,
-                    append = append,
-                )
-                return 1
-            } catch (e: ProfileStorageException) {
-                throw e
-            } catch (e: Exception) {
-                LogUtil.e(AppConfig.TAG, "Failed to parse custom config server as single config", e)
-            }
-            return 0
-        } else if (!server.contains("outbounds") && server.contains("protocol")) {
-            try {
-                val (config, rawOutbound) = CustomOutboundFmt.parse(server)
-                config.subscriptionId = subid
-                config.description = generateDescription(config)
-                commitProfiles(
-                    configs = listOf(ParsedProfile(config, rawOutbound)),
-                    subid = subid,
-                    append = append,
-                )
-                return 1
-            } catch (e: ProfileStorageException) {
-                throw e
-            } catch (e: Exception) {
-                LogUtil.e(AppConfig.TAG, "Failed to parse custom outbound", e)
-            }
-            return 0
-        } else if (server.startsWith("[Interface]") && server.contains("[Peer]")) {
-            try {
-                val config = WireguardFmt.parseWireguardConfFile(server)
-                config.subscriptionId = subid
-                config.description = generateDescription(config)
-                commitProfiles(
-                    configs = listOf(ParsedProfile(config, server)),
-                    subid = subid,
-                    append = append,
-                )
-                return 1
-            } catch (e: ProfileStorageException) {
-                throw e
-            } catch (e: Exception) {
-                LogUtil.e(AppConfig.TAG, "Failed to parse WireGuard config file", e)
-            }
-            return 0
-        } else {
-            return 0
-        }
+        // LanTLS-only client: full custom-config imports (JSON configs,
+        // custom outbounds, WireGuard conf files) are disabled in v1.
+        // Upstream implementation remains in git history if ever needed.
+        return 0
     }
 
     /**
@@ -442,6 +353,11 @@ object AngConfigManager {
             }
 
             if (config == null) {
+                return null
+            }
+
+            // LanTLS-only client: reject anything that is not a lantls profile.
+            if (config.configType != EConfigType.LANTLS) {
                 return null
             }
 
