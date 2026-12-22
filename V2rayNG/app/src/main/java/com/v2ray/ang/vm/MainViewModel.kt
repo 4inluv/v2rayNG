@@ -31,6 +31,7 @@ import com.v2ray.ang.extension.serializable
 import com.v2ray.ang.handler.AngConfigManager
 import com.v2ray.ang.handler.MmkvManager
 import com.v2ray.ang.handler.SettingsManager
+import com.v2ray.ang.handler.SubscriptionUpdater
 import com.v2ray.ang.helper.MessageHelper
 import com.v2ray.ang.ui.mobile.main.MainAction
 import com.v2ray.ang.ui.mobile.main.MainServiceEvent
@@ -142,6 +143,8 @@ class MainViewModel(
                 )
 
                 AppConfig.MSG_MEASURE_CONFIG_CANCEL -> MainServiceEvent.MeasureConfigCancelled(requestId)
+
+                AppConfig.MSG_SUB_UPDATE_FINISH -> MainServiceEvent.SubUpdateFinish
 
                 else -> null
             }
@@ -280,6 +283,10 @@ class MainViewModel(
             }
 
             is MainServiceEvent.MeasureConfigCancelled -> onTestsFinished(event.requestId, cancelled = true)
+
+            MainServiceEvent.SubUpdateFinish -> {
+                setupGroupTab(forceRefresh = true)
+            }
         }
     }
 
@@ -380,6 +387,7 @@ class MainViewModel(
             MainAction.TestRealAllServers -> testAllRealPing()
             MainAction.RemoveAllServers -> removeAllServerAsync()
             MainAction.RemoveDuplicateServers -> removeDuplicateServerAsync()
+            MainAction.UpdateSubscriptions -> updateSubscriptionsOnly(uiState.value.selectedGroupId.ifEmpty { null })
             is MainAction.SelectGroup -> subscriptionIdChanged(action.groupId)
             is MainAction.SelectServer -> updateSelectedGuid(action.guid)
             is MainAction.RemoveServer -> removeServerAndRefresh(action.guid)
@@ -409,6 +417,7 @@ class MainViewModel(
                 initialPageReady.await()
                 delay(32)
                 initAssets()
+                syncSubscriptions()
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
@@ -609,14 +618,17 @@ class MainViewModel(
         launchLoading {
             withContext(ioDispatcher) {
                 try {
-                    val count = importBatchConfigFromText(
+                    val (count, countSub) = importBatchConfigFromText(
                         configText, uiState.value.selectedGroupId, true
                     )
-                    if (count > 0) {
-                        toast(getString(R.string.title_import_config_count, count))
-                        setupGroupTab(forceRefresh = true)
-                    } else {
-                        toastError(R.string.toast_failure)
+                    when {
+                        count > 0 -> {
+                            toast(getString(R.string.title_import_config_count, count))
+                            setupGroupTab(forceRefresh = true)
+                        }
+
+                        countSub > 0 -> setupGroupTab(forceRefresh = true)
+                        else -> toastError(R.string.toast_failure)
                     }
                 } catch (cancelled: CancellationException) {
                     throw cancelled
@@ -626,6 +638,17 @@ class MainViewModel(
                 }
             }
         }
+    }
+
+    fun updateSubscriptionsOnly(subId: String? = null) {
+        SubscriptionUpdateViewModel(app).updateSubscriptionsOnly(
+            subId = subId,
+            onLoadingStateChanged = { loading -> setLoading(loading) },
+            onUpdated = {
+                onAction(MainAction.RefreshGroups)
+                refreshSelectedGuid()
+            }
+        )
     }
 
 
@@ -986,6 +1009,10 @@ class MainViewModel(
         SettingsManager.initAssets(app, app.assets)
     }
 
+    private fun syncSubscriptions() {
+        SubscriptionUpdater.sync(app)
+    }
+
 
     private fun getSubscriptions(): List<SubscriptionCache> {
         val result = mutableListOf<SubscriptionCache>()
@@ -1013,7 +1040,7 @@ class MainViewModel(
         server: String?,
         subscriptionId: String,
         updateUI: Boolean
-    ): Int = AngConfigManager.importBatchConfig(server, subscriptionId, updateUI)
+    ): Pair<Int, Int> = AngConfigManager.importBatchConfig(server, subscriptionId, updateUI)
 
     private fun sendMsg2TestService(msg: TestServiceMessage, requestId: String? = null) {
         MessageHelper.sendMsg2TestService(app, msg, requestId)

@@ -104,10 +104,17 @@
             android:windowSoftInputMode="stateUnchanged|adjustResize"
             android:exported="false" />
         <activity
+            android:name=".ui.mobile.SubSettingActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.mobile.UserAssetActivity"
             android:exported="false" />
         <activity
             android:name=".ui.mobile.UserAssetUrlActivity"
+            android:windowSoftInputMode="stateUnchanged|adjustResize"
+            android:exported="false" />
+        <activity
+            android:name=".ui.mobile.SubEditActivity"
             android:windowSoftInputMode="stateUnchanged|adjustResize"
             android:exported="false" />
         <activity
@@ -145,6 +152,7 @@
 
                 <data android:scheme="v2rayng" />
                 <data android:host="install-config" />
+                <data android:host="install-sub" />
             </intent-filter>
         </activity>
         <activity
@@ -201,6 +209,16 @@
 
         <service
             android:name=".service.CoreTestService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse"
+            android:process=":tasks">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="test" />
+        </service>
+
+        <service
+            android:name=".service.SubscriptionUpdateService"
             android:exported="false"
             android:foregroundServiceType="specialUse"
             android:process=":tasks">

@@ -32,6 +32,8 @@ class MainImportMenuTest {
                 MainMoreMenuAction.LocateSelected,
                 MainMoreMenuAction.TestAll,
                 MainMoreMenuAction.TestAllRealPing,
+                MainMoreMenuAction.UpdateSubscriptions,
+                MainMoreMenuAction.UpdateSubscriptionsMore,
             ),
             MainImportMenu.moreMenuActions(),
         )

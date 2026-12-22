@@ -23,7 +23,7 @@ android {
         applicationId = "me.uforget.lantls"
         minSdk = 24
         targetSdk = 37
-        versionCode = 3
+        versionCode = 4
         versionName = "1.0.2"
 
         val abiFilterList = providers.gradleProperty("ABI_FILTERS").orNull?.split(';')

@@ -106,7 +106,7 @@ class SubscriptionIndexTest {
         val group = "SUB_SERVERS_$DEFAULT_SUBSCRIPTION_ID"
         storeGroup(group, "")
 
-        assertEquals(1, importLink(""))
+        assertEquals(1 to 0, importLink(""))
 
         val imported = profileValues.keys.single { it !in setOf("p1", "p2") }
         assertEquals("""["$imported","p1","p2"]""", mainValues[group])
@@ -117,14 +117,14 @@ class SubscriptionIndexTest {
     @Test
     fun nonLantlsLinksAreRejected() {
         // LanTLS-only client: only lantls:// imports are accepted.
-        assertEquals(0, importRaw(VLESS_LINK, ""))
+        assertEquals(0 to 0, importRaw(VLESS_LINK, ""))
     }
 
     @Test
     fun subscriptionUpdateStillReplacesItsProfiles() {
         storeGroup("SUB_SERVERS_a", "a")
 
-        assertEquals(1, importLink("a"))
+        assertEquals(1 to 0, importLink("a"))
 
         val imported = profileValues.keys.single { it !in setOf("p1", "p2") }
         assertEquals("""["$imported"]""", mainValues["SUB_SERVERS_a"])
@@ -144,9 +144,9 @@ class SubscriptionIndexTest {
         }
     }
 
-    private fun importLink(subscriptionId: String): Int = importRaw(LINK, subscriptionId)
+    private fun importLink(subscriptionId: String): Pair<Int, Int> = importRaw(LINK, subscriptionId)
 
-    private fun importRaw(link: String, subscriptionId: String): Int =
+    private fun importRaw(link: String, subscriptionId: String): Pair<Int, Int> =
         mockStatic(Log::class.java).use {
             mockStatic(TextUtils::class.java).use {
                 AngConfigManager.importBatchConfig(link, subscriptionId, append = false)

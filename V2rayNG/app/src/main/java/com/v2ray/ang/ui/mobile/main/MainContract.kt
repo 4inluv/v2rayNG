@@ -44,6 +44,7 @@ sealed interface MainAction {
     data object TestRealAllServers : MainAction
     data object RemoveAllServers : MainAction
     data object RemoveDuplicateServers : MainAction
+    data object UpdateSubscriptions : MainAction
 
     data object ImportClipboard : MainAction
     data object ImportConfigLocal : MainAction
@@ -79,6 +80,7 @@ sealed class MainServiceEvent {
     data class MeasureConfigNotify(val progress: String, val requestId: String) : MainServiceEvent()
     data class MeasureConfigFinish(val requestId: String) : MainServiceEvent()
     data class MeasureConfigCancelled(val requestId: String) : MainServiceEvent()
+    data object SubUpdateFinish : MainServiceEvent()
 }
 
 /** Main-thread request ownership; a late reply must not complete a newer test. */

@@ -25,7 +25,9 @@ enum class MainMoreMenuAction(@StringRes val labelRes: Int) {
     DeleteDuplicate(R.string.title_del_duplicate_config),
     LocateSelected(R.string.title_locate_selected_config),
     TestAll(R.string.title_ping_all_server),
-    TestAllRealPing(R.string.title_real_ping_all_server)
+    TestAllRealPing(R.string.title_real_ping_all_server),
+    UpdateSubscriptions(R.string.title_sub_update),
+    UpdateSubscriptionsMore(R.string.title_sub_update_more)
 }
 
 internal enum class ServerMenuAction(@StringRes val labelRes: Int) {
