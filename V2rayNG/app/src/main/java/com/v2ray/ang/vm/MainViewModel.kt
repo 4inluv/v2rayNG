@@ -761,10 +761,6 @@ class MainViewModel(
             MmkvManager.decodeServerList(groupId)
         }
 
- else {
-            getServerGuidList(groupId).sumOf { MmkvManager.removeInvalidServer(it) }
-        }
-
 
     private fun importBatchConfigFromText(
         server: String?,
