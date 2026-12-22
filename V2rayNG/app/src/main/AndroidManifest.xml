@@ -78,100 +78,23 @@
                 android:resource="@xml/shortcuts" />
         </activity>
         <activity
-            android:name=".ui.tv.main.TvMainActivity"
-            android:exported="true"
-            android:launchMode="singleTask">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-            </intent-filter>
-        </activity>
-        <activity
-            android:name=".ui.mobile.server.ServerVmessActivity"
-            android:exported="false"
-            android:windowSoftInputMode="stateUnchanged|adjustResize" />
-        <activity
-            android:name=".ui.mobile.server.ServerVlessActivity"
-            android:exported="false"
-            android:windowSoftInputMode="stateUnchanged|adjustResize" />
-        <activity
-            android:name=".ui.mobile.server.ServerShadowsocksActivity"
-            android:exported="false"
-            android:windowSoftInputMode="stateUnchanged|adjustResize" />
-        <activity
-            android:name=".ui.mobile.server.ServerSocksActivity"
-            android:exported="false"
-            android:windowSoftInputMode="stateUnchanged|adjustResize" />
-        <activity
-            android:name=".ui.mobile.server.ServerHttpActivity"
-            android:exported="false"
-            android:windowSoftInputMode="stateUnchanged|adjustResize" />
-        <activity
-            android:name=".ui.mobile.server.ServerTrojanActivity"
-            android:exported="false"
-            android:windowSoftInputMode="stateUnchanged|adjustResize" />
-        <activity
-            android:name=".ui.mobile.server.ServerWireguardActivity"
-            android:exported="false"
-            android:windowSoftInputMode="stateUnchanged|adjustResize" />
-        <activity
-            android:name=".ui.mobile.server.ServerHysteria2Activity"
-            android:exported="false"
-            android:windowSoftInputMode="stateUnchanged|adjustResize" />
-        <activity
-            android:name=".ui.mobile.server.ServerMasqueActivity"
-            android:exported="false"
-            android:windowSoftInputMode="stateUnchanged|adjustResize" />
-        <activity
             android:name=".ui.mobile.server.ServerLantlsActivity"
-            android:exported="false"
-            android:windowSoftInputMode="stateUnchanged|adjustResize" />
-        <activity
-            android:name=".ui.mobile.server.ServerCustomConfigActivity"
-            android:exported="false"
-            android:windowSoftInputMode="stateUnchanged|adjustResize" />
-        <activity
-            android:name=".ui.mobile.server.ServerGroupActivity"
-            android:exported="false"
-            android:windowSoftInputMode="stateUnchanged|adjustResize" />
-        <activity
-            android:name=".ui.mobile.server.ServerProxyChainActivity"
             android:exported="false"
             android:windowSoftInputMode="stateUnchanged|adjustResize" />
         <activity
             android:name=".ui.mobile.SettingsActivity"
             android:exported="false" />
-
-        <activity
-            android:name=".ui.tv.settings.TvSettingsActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ui.mobile.PerAppProxyActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.tv.perappproxy.TvPerAppProxyActivity"
-            android:exported="false"
-            android:windowSoftInputMode="stateUnchanged|adjustResize" />
-        <activity
             android:name=".ui.mobile.AppPickerActivity"
             android:exported="false" />
-        <activity
-            android:name=".ui.tv.apppicker.TvAppPickerActivity"
-            android:exported="false"
-            android:windowSoftInputMode="stateUnchanged|adjustResize" />
         <activity
             android:name=".ui.mobile.ScannerActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.tv.scanner.TvScannerActivity"
-            android:exported="false" />
-        <activity
             android:name=".ui.mobile.LogcatActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.tv.logcat.TvLogcatActivity"
-            android:windowSoftInputMode="stateUnchanged|adjustResize"
             android:exported="false" />
         <activity
             android:name=".ui.mobile.RoutingSettingActivity"
@@ -181,43 +104,11 @@
             android:windowSoftInputMode="stateUnchanged|adjustResize"
             android:exported="false" />
         <activity
-            android:name=".ui.tv.routing.TvRoutingSettingActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.tv.routing.TvRoutingEditActivity"
-            android:exported="false"
-            android:windowSoftInputMode="stateUnchanged|adjustResize" />
-        <activity
-            android:name=".ui.mobile.SubSettingActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.tv.subscription.TvSubSettingActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.tv.subscription.TvSubEditActivity"
-            android:windowSoftInputMode="stateUnchanged|adjustResize"
-            android:exported="false" />
-        <activity
             android:name=".ui.mobile.UserAssetActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.tv.assets.TvUserAssetActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.tv.assets.TvUserAssetUrlActivity"
-            android:windowSoftInputMode="stateUnchanged|adjustResize"
             android:exported="false" />
         <activity
             android:name=".ui.mobile.UserAssetUrlActivity"
             android:windowSoftInputMode="stateUnchanged|adjustResize"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.mobile.SubEditActivity"
-            android:windowSoftInputMode="stateUnchanged|adjustResize"
-            android:exported="false" />
-        <activity
-            android:name=".ui.shortcut.ScScannerActivity"
             android:exported="false" />
         <activity
             android:name=".ui.shortcut.ScSwitchActivity"
@@ -254,33 +145,16 @@
 
                 <data android:scheme="v2rayng" />
                 <data android:host="install-config" />
-                <data android:host="install-sub" />
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.mobile.CheckUpdateActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.tv.updates.TvCheckUpdateActivity"
-            android:exported="false" />
-        <activity
             android:name=".ui.mobile.BackupActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.tv.backup.TvBackupActivity"
-            android:windowSoftInputMode="stateUnchanged|adjustResize"
             android:exported="false" />
         <activity
             android:name=".ui.mobile.AboutActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.tv.about.TvAboutActivity"
-            android:exported="false" />
-        <activity
             android:name=".ui.TranslatorsActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.tv.about.TvTranslatorsActivity"
             android:exported="false" />
 
         <service
@@ -323,26 +197,6 @@
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="proxy" />
-        </service>
-
-        <service
-            android:name=".service.CoreTestService"
-            android:exported="false"
-            android:foregroundServiceType="specialUse"
-            android:process=":tasks">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="test" />
-        </service>
-
-        <service
-            android:name=".service.SubscriptionUpdateService"
-            android:exported="false"
-            android:foregroundServiceType="specialUse"
-            android:process=":tasks">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="test" />
         </service>
 
         <receiver

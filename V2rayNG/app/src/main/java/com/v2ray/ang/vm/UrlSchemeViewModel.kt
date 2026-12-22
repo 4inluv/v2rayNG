@@ -25,7 +25,7 @@ class UrlSchemeViewModel(application: Application) : BaseViewModel(application) 
             val text = when (source.action) {
                 Intent.ACTION_SEND -> source.getStringExtra(Intent.EXTRA_TEXT).takeIf { source.type == "text/plain" }
                 Intent.ACTION_VIEW -> when (uri?.host) {
-                    "install-config", "install-sub" -> uri.getQueryParameter("url")
+                    "install-config" -> uri.getQueryParameter("url")
                     else -> {
                         toastError(R.string.toast_failure)
                         _viewModelEvent.send(UrlSchemeViewModelEvent.ImportFinished(false))
@@ -51,8 +51,7 @@ class UrlSchemeViewModel(application: Application) : BaseViewModel(application) 
                 val config = if (!fragment.isNullOrEmpty() && Uri.parse(decoded).fragment.isNullOrEmpty()) {
                     "$decoded#$fragment"
                 } else decoded
-                val (profiles, subscriptions) = AngConfigManager.importBatchConfig(config, "", false)
-                profiles > 0 || subscriptions > 0
+                AngConfigManager.importBatchConfig(config, "", false) > 0
             }
             toast(if (imported) R.string.import_subscription_success else R.string.import_subscription_failure)
             _viewModelEvent.send(UrlSchemeViewModelEvent.ImportFinished(imported))

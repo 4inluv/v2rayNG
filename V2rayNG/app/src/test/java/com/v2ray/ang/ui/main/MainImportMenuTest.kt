@@ -1,53 +1,46 @@
 package com.v2ray.ang.ui.main
 
+import com.v2ray.ang.ui.mobile.main.component.ImportMenuAction
+import com.v2ray.ang.ui.mobile.main.component.MainImportMenu
 import com.v2ray.ang.ui.mobile.main.component.MainMoreMenuAction
 import com.v2ray.ang.ui.mobile.main.component.ServerMenuAction
 import com.v2ray.ang.ui.mobile.main.component.serverMenuActions
-import com.v2ray.ang.ui.tv.main.tvMoreMenuActions
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
 class MainImportMenuTest {
 
     @Test
-    fun tvMoreMenuLeavesRestartToTheToolbarAndOmitsDeleteAll() {
-        assertEquals(listOf(MainMoreMenuAction.RestartService, MainMoreMenuAction.DeleteAll, MainMoreMenuAction.UpdateSubscriptionsMore),
-            MainMoreMenuAction.entries - tvMoreMenuActions.toSet())
-    }
-
-    @Test
-    fun regularShareMenuContainsOnlyShareActions() {
-        val expected = listOf(
-            ServerMenuAction.ShareQRCode,
-            ServerMenuAction.ShareClipboard,
-            ServerMenuAction.ShareFullContent,
-        )
-        assertEquals(expected, serverMenuActions(isComplexProfile = false, includeManagementActions = false))
-    }
-
-    @Test
-    fun regularMoreMenuContainsEveryActionInDisplayOrder() {
+    fun importMenuOffersOnlyLantlsSources() {
         assertEquals(
-            ServerMenuAction.entries,
-            serverMenuActions(isComplexProfile = false, includeManagementActions = true),
+            listOf(
+                ImportMenuAction.Clipboard,
+                ImportMenuAction.LocalFile,
+                ImportMenuAction.Lantls,
+            ),
+            MainImportMenu.importActions(),
         )
     }
 
     @Test
-    fun complexShareMenuContainsOnlyFullContent() {
+    fun moreMenuContainsOnlyKeptActions() {
         assertEquals(
-            listOf(ServerMenuAction.ShareFullContent),
-            serverMenuActions(isComplexProfile = true, includeManagementActions = false),
+            listOf(
+                MainMoreMenuAction.RestartService,
+                MainMoreMenuAction.DeleteAll,
+                MainMoreMenuAction.DeleteDuplicate,
+                MainMoreMenuAction.LocateSelected,
+            ),
+            MainImportMenu.moreMenuActions(),
         )
     }
 
     @Test
-    fun complexMoreMenuRetainsManagementActions() {
+    fun serverMenuContainsOnlyEditAndDelete() {
         val expected = listOf(
-            ServerMenuAction.ShareFullContent,
             ServerMenuAction.Edit,
             ServerMenuAction.Delete,
         )
-        assertEquals(expected, serverMenuActions(isComplexProfile = true, includeManagementActions = true))
+        assertEquals(expected, serverMenuActions())
     }
 }

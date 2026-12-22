@@ -26,9 +26,6 @@ fun MainDialogs(
     showDelDuplicateConfirm: Boolean,
     onDismissDelDuplicate: () -> Unit,
     onConfirmDelDuplicate: () -> Unit,
-    showDelInvalidConfirm: Boolean,
-    onDismissDelInvalid: () -> Unit,
-    onConfirmDelInvalid: () -> Unit,
     showRemoveConfirm: ServerDeleteTarget?,
     onDismissRemove: () -> Unit,
     onConfirmRemove: (String) -> Unit,
@@ -45,13 +42,6 @@ fun MainDialogs(
             message = stringResource(R.string.confirm_delete_duplicate_profiles),
             onConfirm = onConfirmDelDuplicate,
             onDismiss = onDismissDelDuplicate
-        )
-    }
-    if (showDelInvalidConfirm) {
-        DeleteConfirmDialog(
-            message = stringResource(R.string.confirm_delete_invalid_profiles),
-            onConfirm = onConfirmDelInvalid,
-            onDismiss = onDismissDelInvalid
         )
     }
     showRemoveConfirm?.let { target ->
