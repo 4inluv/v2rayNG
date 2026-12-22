@@ -3,6 +3,7 @@ package com.v2ray.ang.ui.mobile.main.component
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.absolutePadding
@@ -62,7 +63,7 @@ private const val TEXT_LINE_HEIGHT_FACTOR = 1.3f
  *
  * The button always sits on the physical right edge, in left-to-right and right-to-left languages
  * alike, and never moves, so the bar can be used with one hand. The message is start-aligned (left
- * in LTR, right in RTL, next to the button). On wide
+ * in LTR, right in RTL, next to the button). Tapping the track tests the current server. On wide
  * screens the bar is capped at [BAR_MAX_WIDTH] and centered.
  */
 @Composable
@@ -115,6 +116,7 @@ fun MainBottomBar(
                         .shadow(elevation = 3.dp, shape = CircleShape)
                         .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        .clickable(onClick = { onAction(MainAction.TestCurrentServer) })
                 )
                 CompositionLocalProvider(LocalLayoutDirection provides textLayoutDirection) {
                     Box(

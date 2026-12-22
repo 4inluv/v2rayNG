@@ -110,6 +110,7 @@ open class MainActivity : HelperBaseComponentActivity() {
     private fun handleMainAction(action: MainAction) {
         when (action) {
             MainAction.ToggleService -> handleFabAction()
+            MainAction.TestCurrentServer -> handleLayoutTestClick()
             MainAction.ImportConfigLocal -> importConfigLocal()
             is MainAction.ImportManually -> importManually(action.type)
             MainAction.RestartService -> LauncherManager.restartServiceOrStart(this, ::requestServiceStart)
@@ -143,6 +144,12 @@ open class MainActivity : HelperBaseComponentActivity() {
             LauncherManager.stopService(this)
         } else {
             requestServiceStart()
+        }
+    }
+
+    private fun handleLayoutTestClick() {
+        if (mainViewModel.uiState.value.isRunning) {
+            mainViewModel.testCurrentServerRealPing()
         }
     }
 

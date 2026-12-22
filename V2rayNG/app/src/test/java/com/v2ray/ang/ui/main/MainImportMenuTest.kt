@@ -30,6 +30,8 @@ class MainImportMenuTest {
                 MainMoreMenuAction.DeleteAll,
                 MainMoreMenuAction.DeleteDuplicate,
                 MainMoreMenuAction.LocateSelected,
+                MainMoreMenuAction.TestAll,
+                MainMoreMenuAction.TestAllRealPing,
             ),
             MainImportMenu.moreMenuActions(),
         )
