@@ -74,11 +74,6 @@ data class ProfileItem(
     var bandwidthDown: String? = null,
     var bandwidthUp: String? = null,
 
-    var lantlsDeploymentId: String? = null,
-    var lantlsDeviceId: Int? = null,
-    var lantlsDevicePrivateKey: String? = null,
-    var lantlsMasterSecret: String? = null,
-
     var policyGroupType: String? = null,
     var policyGroupSubscriptionId: String? = null,
     var policyGroupFilter: String? = null,

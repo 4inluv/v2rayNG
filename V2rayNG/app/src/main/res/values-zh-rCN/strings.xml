@@ -46,11 +46,6 @@
     <string name="menu_item_import_config_manually_wireguard">添加 [WireGuard]</string>
     <string name="menu_item_import_config_manually_hysteria2">添加 [Hysteria2]</string>
     <string name="menu_item_import_config_manually_masque">添加 [MASQUE]</string>
-    <string name="menu_item_import_config_manually_lantls">添加 [LANTLS]</string>
-    <string name="server_lab_lantls_deployment_id">部署 ID</string>
-    <string name="server_lab_lantls_device_id">设备 ID</string>
-    <string name="server_lab_lantls_device_private_key">设备私钥 (PEM)</string>
-    <string name="server_lab_lantls_master_secret">主密钥 (Base64)</string>
     <string name="confirm_delete_visible_profiles">确定要删除当前显示的所有配置吗？</string>
     <string name="confirm_delete_duplicate_profiles">确定要删除当前显示的所有重复配置吗？</string>
     <string name="confirm_delete_invalid_profiles">请先测试配置。确定要删除当前显示的所有无效配置吗？</string>

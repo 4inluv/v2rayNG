@@ -36,7 +36,6 @@ import com.v2ray.ang.ui.mobile.server.ServerCustomConfigActivity
 import com.v2ray.ang.ui.mobile.server.ServerGroupActivity
 import com.v2ray.ang.ui.mobile.server.ServerHttpActivity
 import com.v2ray.ang.ui.mobile.server.ServerHysteria2Activity
-import com.v2ray.ang.ui.mobile.server.ServerLantlsActivity
 import com.v2ray.ang.ui.mobile.server.ServerMasqueActivity
 import com.v2ray.ang.ui.mobile.server.ServerProxyChainActivity
 import com.v2ray.ang.ui.mobile.server.ServerShadowsocksActivity
@@ -253,7 +252,6 @@ open class MainActivity : HelperBaseComponentActivity() {
             EConfigType.WIREGUARD -> ServerWireguardActivity::class.java
             EConfigType.HYSTERIA2 -> ServerHysteria2Activity::class.java
             EConfigType.MASQUE -> ServerMasqueActivity::class.java
-            EConfigType.LANTLS -> ServerLantlsActivity::class.java
             else -> ServerHttpActivity::class.java
         }
         val intent = Intent(this, activityClass).apply {

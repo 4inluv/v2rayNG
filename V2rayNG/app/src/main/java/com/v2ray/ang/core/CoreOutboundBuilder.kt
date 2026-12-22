@@ -32,7 +32,6 @@ object CoreOutboundBuilder {
             EConfigType.WIREGUARD -> toOutboundWireguard(profileItem)
             EConfigType.HYSTERIA2 -> toOutboundHysteria2(profileItem)
             EConfigType.MASQUE -> toOutboundMasque(profileItem)
-            EConfigType.LANTLS -> toOutboundLantls(profileItem)
             EConfigType.HTTP -> toOutboundHttp(profileItem)
             else -> null
         }
@@ -56,7 +55,6 @@ object CoreOutboundBuilder {
                 || protocol.equals(EConfigType.HYSTERIA2.name, true)
                 || protocol.equals(EConfigType.HYSTERIA.name, true)
                 || protocol.equals(EConfigType.MASQUE.name, true)
-                || protocol.equals(EConfigType.LANTLS.name, true)
             ) {
                 muxEnabled = false
             } else if (outbound.streamSettings?.network == NetworkType.XHTTP.type) {
@@ -112,11 +110,6 @@ object CoreOutboundBuilder {
                     secretKey = "",
                     peers = listOf(OutboundBean.OutSettingsBean.WireGuardBean())
                 )
-            )
-
-            EConfigType.LANTLS -> OutboundBean(
-                protocol = configType.name.lowercase(),
-                settings = OutboundBean.OutSettingsBean()
             )
 
             EConfigType.HYSTERIA,
@@ -411,23 +404,6 @@ object CoreOutboundBuilder {
         outboundBean.streamSettings?.let {
             val tlsProfile = profileItem.copy(publicKey = null, fingerPrint = if (profileItem.alpn == "h2") profileItem.fingerPrint else null, echConfigList = null)
             populateTlsSettings(it, tlsProfile, sni)
-        }
-
-        return outboundBean
-    }
-
-    private fun toOutboundLantls(profileItem: ProfileItem): OutboundBean? {
-        val outboundBean = createInitOutbound(EConfigType.LANTLS) ?: return null
-
-        outboundBean.settings?.let { settings ->
-            settings.address = getServerAddress(profileItem)
-            settings.port = profileItem.serverPort.orEmpty().toInt()
-            settings.serverName = profileItem.sni?.nullIfBlank() ?: profileItem.server
-            settings.deploymentId = profileItem.lantlsDeploymentId
-            settings.deviceId = profileItem.lantlsDeviceId ?: 1
-            settings.devicePrivateKey = profileItem.lantlsDevicePrivateKey
-            settings.masterSecret = profileItem.lantlsMasterSecret
-            settings.fingerprint = profileItem.fingerPrint?.nullIfBlank() ?: "chrome"
         }
 
         return outboundBean
